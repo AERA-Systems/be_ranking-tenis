@@ -1,0 +1,22 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ranking-tenis-api
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "127.0.0.1:3006:3333"
+    networks:
+      - database
+      - internal
+
+networks:
+  database:
+    external: true
+    name: aera-database-network
+
+  internal:
+    name: ranking-tenis-internal
